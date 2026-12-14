@@ -6,8 +6,7 @@ A web app that connects companies that have spare protective equipment
 > **This is a slightly improved version of the original prototype** from the
 > [#WirVsVirus hackathon](https://devpost.com/software/healthshare-io) of the
 > German federal government (20–22 March 2020), built by a team of five in one
-> weekend. There is a [two-minute video](https://www.youtube.com/watch?v=srgAztOoIwk)
-> from the hackathon.
+> weekend.
 
 ![The map with medical institutions (M) and companies (C) in Hamburg; a hospital's pop-up shows what it still needs](docs/map.png)
 
