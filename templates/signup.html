@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Registrierung – Healthshare.io{% endblock %}
+{% block nav %}
+<li><a href="/map"><span class="glyphicon glyphicon-map-marker"></span> Karte</a></li>
+{% endblock %}
+{% macro select(name, options) %}
+<select id="{{ name }}" name="{{ name }}" class="form-control">
+    <option value="">Bitte auswählen</option>
+    {% for option in options %}
+    <option{% if form.get(name) == option %} selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+</select>
+{% endmacro %}
+{% macro field(name, label, placeholder) %}
+<div class="form-group">
+    <label for="{{ name }}" class="col-sm-3 control-label">{{ label }}</label>
+    <div class="col-sm-9">
+        {{ caller() if caller else '' }}
+    </div>
+</div>
+{% endmacro %}
+{% block content %}
+<div class="container hs-form">
+    <h2 class="text-center">Registrierung</h2>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form action="/signup" method="post" class="form-horizontal">
+        {% for name, label, placeholder in [
+            ("inputName", "Name", "Bitte geben Sie Ihren Namen ein!"),
+        ] %}
+        {% call field(name, label, placeholder) %}
+        <input type="text" class="form-control" name="{{ name }}" id="{{ name }}" placeholder="{{ placeholder }}" value="{{ form.get(name, '') }}">
+        {% endcall %}
+        {% endfor %}
+        {% call field("inputInstitution", "Institution") %}{{ select("inputInstitution", ["Medizinische Einrichtung", "Unternehmen"]) }}{% endcall %}
+        {% for name, label, placeholder in [
+            ("inputAdress", "Adresse", "Bitte geben Sie Ihre Postanschrift an!"),
+            ("inputAnsprechpartner", "Ansprechpartner", "Bitte geben Sie einen Ansprechpartner an!"),
+            ("inputTelephone", "Telefonnummer", "Bitte geben Sie eine Telefonnummer an!"),
+        ] %}
+        {% call field(name, label, placeholder) %}
+        <input type="text" class="form-control" name="{{ name }}" id="{{ name }}" placeholder="{{ placeholder }}" value="{{ form.get(name, '') }}">
+        {% endcall %}
+        {% endfor %}
+        <div class="form-group">
+            <label for="inputGive" class="col-sm-3 control-label" id="labelGive">Ich gebe</label>
+            <div class="col-sm-9">{{ select("inputGive", ["Desinfektionsmittel", "Masken", "Handschuhe"]) }}</div>
+        </div>
+        {% call field("inputAnzahlGive", "Anzahl") %}
+        <input type="number" min="1" name="inputAnzahlGive" class="form-control" id="inputAnzahlGive" placeholder="Bitte geben Sie eine Anzahl an!" value="{{ form.get('inputAnzahlGive', '') }}">
+        {% endcall %}
+        <div class="text-center">
+            <button type="submit" class="btn hs-button">Registrieren</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    // Medical institutions state what they need, companies what they give.
+    $("#inputInstitution").on("change", function() {
+        $("#labelGive").text(this.value === "Medizinische Einrichtung" ? "Ich brauche" : "Ich gebe");
+    }).trigger("change");
+</script>
+{% endblock %}

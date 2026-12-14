@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block nav %}
+<li><a href="/map"><span class="glyphicon glyphicon-map-marker"></span> Karte</a></li>
+<li><a href="/signup"><span class="glyphicon glyphicon-user"></span> Registrierung</a></li>
+<li><a href="/login"><span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+{% endblock %}
+{% block content %}
+<div class="jumbotron">
+    <div class="container">
+        <h1>Sharing is caring!</h1>
+        <p>Sind Sie ein Unternehmen und wollen im Kampf gegen Corona aktiv werden? Sie haben einen Lagerbestand an Hilfsmitteln wie z.B. Masken, Einweghandschuhen oder Desinfektionsmitteln, den Sie zur Zeit nicht nutzen? Dann sind Sie hier genau richtig!
+            Wir verbinden Sie mit medizinischen Einrichtungen, die Ihre Spenden dringend benötigen.</p>
+        <p><a class="btn btn-primary btn-lg" href="/signup" role="button">Jetzt mitmachen! &raquo;</a></p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <h2>Einrichtungen</h2>
+            <a href="/map" title="Zur Karte"><div id="minimap" class="hs-minimap"></div></a>
+        </div>
+        <div class="col-md-4">
+            <h2>Statistiken</h2>
+            <dl class="hs-stats">
+                <dt>Anzahl an Spendern:</dt><dd>{{ counts.donors }}</dd>
+                <dt>Anzahl an Empfängern:</dt><dd>{{ counts.recipients }}</dd>
+                <dt>Bereits gespendete Masken:</dt><dd>{{ totals.masks }}</dd>
+                <dt>Bereits gespendete Paar Handschuhe:</dt><dd>{{ totals.gloves }}</dd>
+                <dt>Bereits gespendetes Desinfektionsmittel (in Liter):</dt><dd>{{ totals.disinfectant }}</dd>
+            </dl>
+        </div>
+        <div class="col-md-4">
+            <h2>Bestenliste</h2>
+            <h5>Folgende Unternehmen haben bisher am meisten gespendet:</h5>
+            <table class="table hs-board">
+                <tr><th>Unternehmen</th><th>Beitrag</th></tr>
+                {% for leader in leaders %}
+                <tr>
+                    <td><span class="hs-rank">{{ loop.index }}</span> <b>{{ leader.name }}</b></td>
+                    <td>
+                        {% if leader.masks %}<div>Masken: {{ leader.masks }}</div>{% endif %}
+                        {% if leader.gloves %}<div>Handschuhe: {{ leader.gloves }}</div>{% endif %}
+                        {% if leader.disinfectant %}<div>Desinfektionsmittel: {{ leader.disinfectant }}</div>{% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="2">Noch keine Spenden.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script>healthshareMap("minimap", { preview: true });</script>
+{% endblock %}

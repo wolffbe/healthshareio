@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Spenden – Healthshare.io{% endblock %}
+{% block content %}
+<div class="container hs-delivery">
+    <h3 class="text-center">Danke, dass Sie {{ institution.name }} unterstützen möchten!
+        {% if needs.disinfectant or needs.gloves or needs.masks %}
+        Es werden {{ needs.disinfectant }} Liter Desinfektionsmittel, {{ needs.gloves }} Paar Handschuhe und {{ needs.masks }} Schutzmasken benötigt!
+        {% else %}
+        Der Bedarf ist im Moment gedeckt.
+        {% endif %}
+    </h3>
+
+    <h3 class="text-center hs-welcome">{{ welcometext }}</h3>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    {% if donated %}
+    <div class="alert alert-success text-center">
+        Sie spenden
+        {% if donated.disinfectant %}{{ donated.disinfectant }} Liter Desinfektionsmittel{% endif %}
+        {% if donated.gloves %}{{ donated.gloves }} Paar Handschuhe{% endif %}
+        {% if donated.masks %}{{ donated.masks }} Schutzmasken{% endif %}
+        an {{ institution.name }}. Die Sendung wird vorbereitet.
+    </div>
+    {% else %}
+    <form action="" method="POST">
+        <div class="form-group">
+            <label for="disinfectant"><h4>Desinfektionsmittel:</h4></label>
+            <input type="number" min="0" max="{{ needs.disinfectant }}" class="form-control" id="disinfectant" placeholder="Liter" name="disinfectant">
+        </div>
+        <div class="form-group">
+            <label for="gloves"><h4>Handschuhe:</h4></label>
+            <input type="number" min="0" max="{{ needs.gloves }}" class="form-control" id="gloves" placeholder="Paar" name="gloves">
+        </div>
+        <div class="form-group">
+            <label for="masks"><h4>Schutzmasken:</h4></label>
+            <input type="number" min="0" max="{{ needs.masks }}" class="form-control" id="masks" placeholder="Anzahl" name="masks">
+        </div>
+        <button type="submit" class="btn btn-default">Jetzt spenden!</button>
+    </form>
+    {% endif %}
+
+    <div class="row hs-lights">
+        {% for key, label in [("beitrag", "Beitrag"), ("versand", "Versand"), ("erhalt", "Erhalt")] %}
+        <div class="col-xs-4">
+            <h2 class="text-center">{{ label }}</h2>
+            <img src="{{ url_for('static', filename='img/' ~ lights[key] ~ '.png') }}" alt="{{ lights[key] }}" class="hs-light" data-light="{{ key }}">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

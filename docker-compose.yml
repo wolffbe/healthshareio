@@ -1,0 +1,35 @@
+name: healthshareio
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: healthshare
+      MYSQL_USER: healthshare
+      MYSQL_PASSWORD: healthshare
+      MYSQL_ROOT_PASSWORD: healthshare-root
+    volumes:
+      - ./db/healthshare.sql:/docker-entrypoint-initdb.d/healthshare.sql:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uhealthshare", "-phealthshare"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_USER: healthshare
+      DB_PASSWORD: healthshare
+      DB_NAME: healthshare
+      GEOCODE: ${GEOCODE:-nominatim}
+    ports:
+      - "127.0.0.1:5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

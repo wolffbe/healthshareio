@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login – Healthshare.io{% endblock %}
+{% block nav %}
+<li><a href="/map"><span class="glyphicon glyphicon-map-marker"></span> Karte</a></li>
+<li><a href="/signup"><span class="glyphicon glyphicon-user"></span> Registrierung</a></li>
+{% endblock %}
+{% block content %}
+<div class="container hs-form">
+    <h3 class="text-center">Login</h3>
+    <!-- Not implemented in the prototype: logging in leads to the map as the demo company.
+         The fields have no name, so nothing is sent. -->
+    <form action="/map" method="get">
+        <div class="form-group">
+            <input type="text" class="form-control" id="user" placeholder="Benutzername">
+        </div>
+        <div class="form-group">
+            <input type="password" class="form-control" id="pwd" placeholder="Passwort">
+        </div>
+        <p>Passwort vergessen?</p>
+        <button type="submit" class="btn btn-default">Login</button>
+    </form>
+</div>
+{% endblock %}

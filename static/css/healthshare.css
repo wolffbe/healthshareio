@@ -1,0 +1,69 @@
+/* Healthshare.io: the 2020 look (light turquoise bar, Bootstrap 3) in one file. */
+.hs-navbar {
+    background-color: rgb(199, 245, 245);
+    border: none;
+    border-radius: 0;
+    margin-bottom: 0;
+    font-size: 20px;
+}
+.hs-navbar .navbar-brand { padding: 8px 15px; height: 70px; }
+.hs-navbar .navbar-brand img { height: 52px; }
+.hs-navbar .hs-title {
+    color: black;
+    font-size: xx-large;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 17px;
+    margin-bottom: 0;
+}
+.hs-navbar .hs-title:hover { color: black; text-decoration: none; }
+.hs-navbar .navbar-nav { margin-top: 10px; }
+.hs-navbar .navbar-nav > li > a { color: black; }
+.hs-navbar .navbar-nav > li > a:hover { color: #333; }
+.hs-navbar .navbar-nav .navbar-text { color: black; margin-top: 15px; }
+
+/* full-screen map below the bar */
+html, body.hs-fullmap { height: 100%; }
+body.hs-fullmap { display: flex; flex-direction: column; margin: 0; }
+body.hs-fullmap #map { flex: 1; }
+
+.hs-minimap { width: 80%; height: 260px; border: 1px solid #ddd; cursor: pointer; }
+.hs-minimap .leaflet-marker-icon { pointer-events: none; }
+
+/* map pins: red M = medical institution, blue C = company */
+.hs-pin span {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    border: 1px solid rgba(0, 0, 0, .25);
+}
+.hs-pin-medical span { background: #ea4335; }
+.hs-pin-company span { background: #4285f4; }
+.hs-pin b { display: block; transform: rotate(45deg); color: white; font: bold 13px/26px Arial, sans-serif; text-align: center; }
+.leaflet-container .leaflet-popup-content { font-size: 15px; line-height: 1.4; }
+.leaflet-popup-content p { margin: 6px 0; }
+
+.hs-stats dt { margin-top: 4px; }
+.hs-stats dd { margin-bottom: 4px; }
+.hs-board td, .hs-board th { vertical-align: top !important; }
+.hs-rank {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgb(199, 245, 245);
+    text-align: center;
+    font-weight: bold;
+}
+
+.hs-form { max-width: 720px; padding-top: 10px; padding-bottom: 30px; }
+.hs-button { background-color: #FFBDBD; border-radius: 25px; padding: 8px 30px; font-size: 18px; }
+.hs-button:hover { background-color: #E1F7D5; }
+
+.hs-delivery { max-width: 900px; padding-top: 30px; padding-bottom: 50px; }
+.hs-welcome { font-weight: bolder; margin: 25px 0; }
+.hs-lights { margin-top: 30px; }
+.hs-light { display: block; height: 100px; margin: 0 auto; }

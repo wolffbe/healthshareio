@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Healthshare.io{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo-small.png') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/healthshare.css') }}">
+    {% block head %}{% endblock %}
+</head>
+
+<body class="{% block bodyclass %}{% endblock %}">
+    <nav class="navbar navbar-default hs-navbar">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#hs-nav" aria-expanded="false">
+                    <span class="sr-only">Navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <img alt="Healthshare.io" src="{{ url_for('static', filename='img/logo-small.png') }}">
+                </a>
+                <a class="navbar-text hs-title" href="/">Healthshare.io</a>
+            </div>
+            <div class="collapse navbar-collapse" id="hs-nav">
+                <ul class="nav navbar-nav navbar-right">
+                    {% block nav %}
+                    <li><a href="/map"><span class="glyphicon glyphicon-map-marker"></span> Karte</a></li>
+                    <li><p class="navbar-text"><span class="glyphicon glyphicon-user"></span> Hallo, {{ username }}!</p></li>
+                    {% endblock %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>
